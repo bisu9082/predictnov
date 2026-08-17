@@ -1,0 +1,18 @@
+\begin{table}[t]\centering
+\caption{Transfer prediction of 58-channel colorimetric fingerprints. LNFO = leave-Novichok-family-out (train on 13 accessible agents, predict 4 authentic Novichok); LOAO = leave-one-agent-out. RMSE in $\Delta E$ units (lower is better). Both pretrained deep embeddings (ChemBERTa, MolFormer) and structural fingerprints (ECFP) collapse onto the uninformed baseline; only physicochemical and quantum descriptors improve on it.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\hline
+Representation & LNFO RMSE & LNFO cos & LOAO RMSE \\
+\hline
+RDKit & 6.23 & 0.626 & 4.88 \\
+DFT & 6.17 & 0.605 & 5.28 \\
+ECFP & 6.60 & 0.593 & 5.53 \\
+ChemBERTa & 6.61 & 0.592 & 5.46 \\
+MolFormer & 6.61 & 0.592 & 5.59 \\
+\hline
+Mean baseline & 6.61 & 0.592 & 5.63 \\
+\hline
+\end{tabular}
+\par\smallskip\footnotesize Best (DFT) vs mean baseline (paired, per held-out sample): $p=0.0044$, Cohen's $d=0.838$, bootstrap 95\% CI on mean $\Delta$RMSE $[0.197, 0.684]$.
+\end{table}

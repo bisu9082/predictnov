@@ -1,0 +1,66 @@
+{
+ "baselines_LNFO_meanRMSE": {
+  "DFT-GP (proposed)": 6.169,
+  "Global mean": 6.608,
+  "Concentration-matched mean": 6.209,
+  "Nearest-neighbour (same conc)": 6.343,
+  "Ridge": 6.571,
+  "PLS (n=3)": 6.842,
+  "kNN reg (k=3)": 6.141,
+  "Low-rank (rank-0=mean)": 6.608
+ },
+ "DFTGP_minus_concmatched": 0.039,
+ "classifiers": {
+  "LDA": {
+   "novichok": 0,
+   "nerve": 3,
+   "agent_top1": 0
+  },
+  "QDA (Mahalanobis-like)": {
+   "novichok": 0,
+   "nerve": 4,
+   "agent_top1": -1
+  },
+  "SVM (RBF)": {
+   "novichok": 0,
+   "nerve": 4,
+   "agent_top1": 0
+  },
+  "RandomForest": {
+   "novichok": 0,
+   "nerve": 0,
+   "agent_top1": 0
+  },
+  "NearestCentroid": {
+   "novichok": 0,
+   "nerve": 4,
+   "agent_top1": 0
+  },
+  "kNN (k=3)": {
+   "novichok": 0,
+   "nerve": 2,
+   "agent_top1": 0
+  }
+ },
+ "zero16_all_classifiers": true,
+ "agent_level": {
+  "per_agent_DFTGP": {
+   "A-230": 3.12,
+   "A-232": 4.28,
+   "A-234": 7.09,
+   "A-242": 10.2
+  },
+  "per_agent_concmatched": {
+   "A-230": 3.57,
+   "A-232": 4.03,
+   "A-234": 6.88,
+   "A-242": 10.36
+  },
+  "mean_delta_vs_concmatched": 0.039,
+  "bootstrap95": [
+   -0.228,
+   0.306
+  ],
+  "cohens_d_agentlevel": 0.119
+ }
+}
