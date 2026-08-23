@@ -1,0 +1,5 @@
+quantity,value
+mean_delta_rmse,0.04
+bootstrap_ci_low,-0.23
+bootstrap_ci_high,0.31
+cohens_d,0.12

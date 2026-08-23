@@ -1,0 +1,8 @@
+model_or_baseline,lnfo_rmse
+kNN_regressor_k3,6.14
+DFT_GP,6.17
+Concentration_matched_mean,6.21
+Nearest_neighbour_same_concentration,6.34
+Ridge,6.57
+Uninformed_mean,6.61
+PLS_n3,6.84

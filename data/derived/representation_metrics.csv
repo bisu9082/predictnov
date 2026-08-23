@@ -1,0 +1,8 @@
+representation,lnfo_rmse,lnfo_cos,loao_rmse
+RDKit,6.23,0.626,4.88
+DFT,6.17,0.605,5.28
+ECFP,6.60,0.593,5.53
+ChemBERTa_frozen,6.61,0.592,5.46
+MolFormer_frozen,6.61,0.592,5.59
+Mean_baseline,6.61,0.592,5.63
+Concentration_matched_baseline,6.21,,

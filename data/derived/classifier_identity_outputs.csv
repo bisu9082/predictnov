@@ -1,0 +1,7 @@
+classifier,to_novichok,to_nerve,agent_top1
+Linear_discriminant_LDA,0,3,0
+Quadratic_discriminant_QDA,0,4,
+SVM_RBF,0,4,0
+Random_forest,0,0,0
+Nearest_centroid,0,4,0
+kNN_k3,0,2,0

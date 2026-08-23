@@ -1,0 +1,23 @@
+{
+ "pls": {
+  "chosen_ncomp": 2,
+  "cv_rmse_by_k": {
+   "1": 5.475,
+   "2": 5.46,
+   "3": 6.024,
+   "4": 7.829,
+   "5": 8.794,
+   "6": 9.622,
+   "7": 12.832
+  },
+  "pls_LNFO_rmse": 7.263,
+  "concmatched_LNFO": 6.209
+ },
+ "gp_calibration": {
+  "spearman_unc_err": 0.404,
+  "unc_min": 3.65,
+  "unc_max": 3.83,
+  "err_min": 2.4,
+  "err_max": 18.09
+ }
+}

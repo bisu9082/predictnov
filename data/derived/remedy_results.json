@@ -1,0 +1,45 @@
+{
+ "size_curve": {
+  "5": {
+   "mean": 6.678700248921672,
+   "sd": 0.2612510242846129
+  },
+  "7": {
+   "mean": 6.705824217097684,
+   "sd": 0.22109614134434868
+  },
+  "9": {
+   "mean": 6.3769892400132235,
+   "sd": 0.15362322237735873
+  },
+  "11": {
+   "mean": 6.308032980473911,
+   "sd": 0.14510237379078678
+  },
+  "13": {
+   "mean": 6.169447158840988,
+   "sd": 0.0
+  }
+ },
+ "concmatched": 6.209,
+ "positive_control": {
+  "accessible_interp_recognized": 34,
+  "accessible_total": 52,
+  "novichok": "0/16"
+ },
+ "permutation": {
+  "observed_adv": 0.039,
+  "p": 0.08,
+  "N": 300
+ },
+ "preprocessing": {
+  "autoscale(X)": {
+   "DFT-GP": 6.169,
+   "PLS(k=2)": 7.263
+  },
+  "mean-center(X)": {
+   "DFT-GP": 6.419,
+   "PLS(k=2)": 7.263
+  }
+ }
+}

@@ -1,0 +1,11 @@
+quantity,value
+williams_hstar,1.75
+hotelling_t2_train95,5.2928588405011725
+dmodx_train95,0.2907619103815885
+nn_distance_spearman_all17,-0.08997089292247999
+nn_distance_spearman_bootstrap_low,-0.6928745893279693
+nn_distance_spearman_bootstrap_high,0.5236040067156679
+loao_accessible_conformal_q90_rmse,12.952027960094451
+lnfo_novichok_conformal_coverage_at_q90,0.875
+lnfo_gp_coverage_1sigma,0.0
+lnfo_gp_coverage_196sigma,0.0

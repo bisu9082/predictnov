@@ -1,0 +1,17 @@
+agent,family,mahalanobis_d2,williams_leverage,outside_williams_hstar,hotelling_t2_pc2,outside_hotelling_train95,dmodx_pc2,outside_dmodx_train95
+A-230,Novichok,16.055,1.543,False,0.34,False,0.307,True
+A-232,Novichok,9.804,0.975,False,0.405,False,0.351,True
+A-234,Novichok,21.5,2.038,True,0.642,False,0.397,True
+A-242,Novichok,21.849,2.07,True,1.054,False,0.366,True
+AC,blister/blood,6.676,0.69,False,1.768,False,0.327,True
+CG,blister/blood,2.965,0.353,False,1.229,False,0.13,False
+CK,blister/blood,6.28,0.654,False,2.011,False,0.032,False
+DMMP,G-series,3.802,0.429,False,0.83,False,0.113,False
+GA,G-series,1.677,0.236,False,0.024,False,0.109,False
+GB,G-series,10.083,1.0,False,0.627,False,0.093,False
+GD,G-series,1.702,0.238,False,0.502,False,0.103,False
+GF,G-series,1.731,0.241,False,0.584,False,0.057,False
+HN,blister/blood,6.153,0.643,False,1.057,False,0.15,False
+L,blister/blood,10.075,0.999,False,8.468,True,0.232,False
+PS,blister/blood,8.924,0.895,False,2.695,False,0.254,False
+VX,G-series,5.93,0.622,False,2.205,False,0.261,False

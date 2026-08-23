@@ -1,0 +1,6 @@
+protocol,train_families_or_agents,test_family_or_agent,n_train_agents,n_test_agents
+LNFO,non_Novichok_agents,Novichok,13,4
+LOAO,all_except_each_agent,each_agent,16,1
+LOFO_G_series,non_G_series_agents,G_series,,
+LOFO_blister_blood_choking,non_blister_blood_choking_agents,blister_blood_choking,,
+LOFO_Novichok,non_Novichok_agents,Novichok,13,4
