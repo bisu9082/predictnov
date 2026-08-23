@@ -1,6 +1,0 @@
-Code (the /code directory): MIT License, Copyright (c) 2026 The Authors.
-Derived data (the /derived_data directory): Creative Commons Attribution 4.0 (CC BY 4.0).
-
-The raw authentic 58-channel Delta-E measurement library for the agents is NOT
-included and is NOT covered by these licenses; it is governed by the originating
-facility's release conditions (see README).

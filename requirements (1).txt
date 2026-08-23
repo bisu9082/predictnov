@@ -1,8 +1,0 @@
-numpy
-pandas
-scipy
-scikit-learn>=1.3
-rdkit>=2023.3
-torch>=2.0   # CPU build sufficient
-transformers>=4.30   # ChemBERTa (DeepChem/ChemBERTa-77M-MLM)
-matplotlib
