@@ -2,14 +2,15 @@
 
 Reproduction package for the manuscript
 **"Out-of-Family Transfer of Molecular Representations for Authentic Chemical Fingerprints"**
-(submitted to *Chemometrics and Intelligent Laboratory Systems*).
+(*Chemometrics and Intelligent Laboratory Systems*, manuscript CHEMOLAB-D-26-01165, revision 1).
 
 We benchmark five molecular representations — RDKit physicochemical descriptors, DFT
 quantum descriptors, ECFP fingerprints, and **frozen** ChemBERTa and MolFormer embeddings —
 for out-of-family prediction of an authentic 58-channel colorimetric (ΔE) response, using the
 four Novichok A-series agents as an experimentally measured, held-out chemical family. The
-study is a chemometric validation / applicability-domain benchmark: no representation reliably
-beats a concentration-matched baseline out of family, the frozen embeddings do not transfer,
+study is a single-platform chemometric stress test: for the joint 58-channel forecast no
+representation reliably beats a concentration-matched baseline out of family (a dye-wise
+formulation gains only a small, concentrated margin), the frozen embeddings do not transfer,
 and standard pre-measurement diagnostics (GP posterior variance, nearest-neighbour distance,
 Williams leverage, Hotelling T², DModX, split-conformal intervals) are incomplete or
 non-actionable for this shift.
@@ -29,7 +30,12 @@ python code/analysis_main.py
 python code/harden.py
 python code/phase1_revision.py
 python code/make_figs.py
+# Revision 1 analyses (SI Note S11, Tables S16-S18):
+python code/revision_calc.py         # dye-wise forecast + authentic-fingerprint classifier reference
+python code/ecfp_pc_sensitivity.py   # number-of-components sensitivity (ECFP, ChemBERTa, MolFormer)
 ```
+Outputs of the revision analyses are archived in `data/derived/` (`reviewer_dyewise_agent.*`,
+`reviewer_authentic_clf_pca10.json`, `ecfp_pc_sensitivity.json`).
 
 ## Layout
 ```

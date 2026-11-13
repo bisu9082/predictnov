@@ -1,0 +1,26 @@
+{
+ "agent_level_diff": {
+  "A-230": 0.349,
+  "A-232": 0.2,
+  "A-234": 0.328,
+  "A-242": 0.831
+ },
+ "mean_diff": 0.427,
+ "boot95": [
+  0.237,
+  0.705
+ ],
+ "agents_where_GP_better": 4,
+ "dyes_where_GP_better": 24,
+ "n_dyes": 29,
+ "sign_test_p": 0.0005,
+ "median_dye_diff": 0.076,
+ "mean_dye_diff": 0.427,
+ "mean_dye_diff_excl_top1": 0.226,
+ "mean_dye_diff_excl_top3": 0.066,
+ "top3_dyes": [
+  "Dye18",
+  "Dye17",
+  "Dye4"
+ ]
+}

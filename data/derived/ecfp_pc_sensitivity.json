@@ -1,0 +1,118 @@
+{
+ "integrity_max_abs_diff_vs_public_measured": 0.0,
+ "concmatch_LNFO": 6.209,
+ "mean_LNFO": 6.608,
+ "results": {
+  "ecfp": {
+   "pc2": {
+    "rmse": 6.59,
+    "explained_var": 0.337,
+    "beats_concmatch": false
+   },
+   "pc3": {
+    "rmse": 6.606,
+    "explained_var": 0.451,
+    "beats_concmatch": false
+   },
+   "pc5": {
+    "rmse": 6.511,
+    "explained_var": 0.652,
+    "beats_concmatch": false
+   },
+   "pc8": {
+    "rmse": 6.561,
+    "explained_var": 0.849,
+    "beats_concmatch": false
+   },
+   "pc10": {
+    "rmse": 6.605,
+    "explained_var": 0.938,
+    "beats_concmatch": false
+   },
+   "pc12": {
+    "rmse": 6.608,
+    "explained_var": 1.0,
+    "beats_concmatch": false
+   },
+   "all_features": {
+    "rmse": 6.608,
+    "explained_var": null,
+    "beats_concmatch": false
+   }
+  },
+  "chemberta": {
+   "pc2": {
+    "rmse": 6.408,
+    "explained_var": 0.468,
+    "beats_concmatch": false
+   },
+   "pc3": {
+    "rmse": 6.683,
+    "explained_var": 0.602,
+    "beats_concmatch": false
+   },
+   "pc5": {
+    "rmse": 6.608,
+    "explained_var": 0.767,
+    "beats_concmatch": false
+   },
+   "pc8": {
+    "rmse": 6.608,
+    "explained_var": 0.91,
+    "beats_concmatch": false
+   },
+   "pc10": {
+    "rmse": 6.608,
+    "explained_var": 0.97,
+    "beats_concmatch": false
+   },
+   "pc12": {
+    "rmse": 6.608,
+    "explained_var": 1.0,
+    "beats_concmatch": false
+   },
+   "all_features": {
+    "rmse": 6.608,
+    "explained_var": null,
+    "beats_concmatch": false
+   }
+  },
+  "molformer": {
+   "pc2": {
+    "rmse": 6.608,
+    "explained_var": 0.392,
+    "beats_concmatch": false
+   },
+   "pc3": {
+    "rmse": 6.608,
+    "explained_var": 0.507,
+    "beats_concmatch": false
+   },
+   "pc5": {
+    "rmse": 6.608,
+    "explained_var": 0.684,
+    "beats_concmatch": false
+   },
+   "pc8": {
+    "rmse": 6.608,
+    "explained_var": 0.87,
+    "beats_concmatch": false
+   },
+   "pc10": {
+    "rmse": 6.608,
+    "explained_var": 0.949,
+    "beats_concmatch": false
+   },
+   "pc12": {
+    "rmse": 6.608,
+    "explained_var": 1.0,
+    "beats_concmatch": false
+   },
+   "all_features": {
+    "rmse": 6.608,
+    "explained_var": null,
+    "beats_concmatch": false
+   }
+  }
+ }
+}
