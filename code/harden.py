@@ -6,22 +6,26 @@ from sklearn.linear_model import Ridge
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.decomposition import PCA
 warnings.filterwarnings("ignore")
-DATA="/mnt/user-data/uploads/## research/deltaE"
 NOV=["A-230","A-232","A-234","A-242"]
 FAMOF={**{a:"G-series" for a in ["DMMP","GA","GB","GD","GF","VX"]},
        **{a:"blister/blood" for a in ["AC","CG","CK","HD","HN","L","PS"]},
        **{a:"Novichok" for a in NOV}}
-df=pd.read_csv(f"{DATA}/data/processed/integrated_17compounds.csv")
+import os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
+DER=os.path.join(ROOT,"data","derived")                       # redistributed derived data
+RAWP=os.path.join(ROOT,"data","processed","integrated_17compounds.csv")   # access-controlled, not redistributed
+STRUCT=os.path.join(ROOT,"data","processed","structures.json") # agent-tag -> SMILES, built from the PubChem CIDs in SI Table S1; not redistributed
+df=pd.read_csv(RAWP)
 df=df[df["Concentration"]>0].reset_index(drop=True)
 ycols=[c for c in df.columns if c.startswith("Dye")]
 Y=df[ycols].values.astype(float); SA=df["Agent"].values; SC=df["Concentration"].values.astype(float)
 AG=list(dict.fromkeys(SA)); aidx={a:i for i,a in enumerate(AG)}
 # DFT
-dft=pd.read_csv(f"{DATA}/delta3/dft/dft_results.csv").set_index("tag")
+dft=pd.read_csv(os.path.join(DER,"dft_results.csv")).set_index("tag")
 DN=["homo_ev","lumo_ev","mu_ev","eta_ev","omega_ev","softness"]
 DFT=np.array([dft.loc[a,DN].astype(float).values if a in dft.index else [np.nan]*len(DN) for a in AG])
 # embeddings
-E=np.load("feats.npz",allow_pickle=True); emb_ag=list(E["agents"])
+E=np.load(os.path.join(DER,"feats.npz"),allow_pickle=True); emb_ag=list(E["agents"])
 def emb(name):  # align to AG order
     M=E[name].astype(float); idx=[emb_ag.index(a) for a in AG]; return M[idx]
 REPS={"DFT":DFT,"ECFP":emb("ecfp"),"ChemBERTa":emb("chemberta"),"MolFormer":emb("molformer")}
@@ -74,5 +78,5 @@ for name in ["DFT","ECFP","ChemBERTa","MolFormer"]:
     outB[name]={k:round(float(v),3) for k,v in r.items()}
     print(f"{name:12s} {r['GP']:>7.3f} {r['Ridge']:>7.3f} {r['kNN']:>7.3f}")
 json.dump({"lofo":outA,"embed_heads":outB,"concmatch_LNFO":round(float(cm),3),"mean_LNFO":round(float(mn),3)},
-          open("harden_results.json","w"),indent=1)
+          open(os.path.join(DER,"harden_results.json"),"w"),indent=1)
 print("\nsaved harden_results.json")

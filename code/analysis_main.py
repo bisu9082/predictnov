@@ -11,15 +11,19 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 rng_global=np.random.RandomState(12345)
 
-DATA="/mnt/user-data/uploads/## research/deltaE"
-SM=json.load(open("/tmp/predictnov/smiles.json"))
-F=np.load("/tmp/predictnov/feats.npz",allow_pickle=True)
+import os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
+DER=os.path.join(ROOT,"data","derived")                       # redistributed derived data
+RAWP=os.path.join(ROOT,"data","processed","integrated_17compounds.csv")   # access-controlled, not redistributed
+STRUCT=os.path.join(ROOT,"data","processed","structures.json") # agent-tag -> SMILES, built from the PubChem CIDs in SI Table S1; not redistributed
+SM=json.load(open(STRUCT))
+F=np.load(os.path.join(DER,"feats.npz"),allow_pickle=True)
 AG=list(F["agents"]); ECFP=F["ecfp"].astype(float); CB=F["chemberta"]
 NOV=["A-230","A-232","A-234","A-242"]
 FAM={**{a:"G-series" for a in ["DMMP","GA","GB","GD","GF","VX"]},
      **{a:"blister/blood" for a in ["AC","CG","CK","HD","HN","L","PS"]},
      **{a:"Novichok" for a in NOV}}
-df=pd.read_csv(f"{DATA}/data/processed/integrated_17compounds.csv")
+df=pd.read_csv(RAWP)
 df=df[df["Concentration"]>0].reset_index(drop=True)
 ycols=[c for c in df.columns if c.startswith("Dye")]
 Y=df[ycols].values.astype(float)
@@ -29,7 +33,7 @@ Nc=[i for i,c in enumerate(ycols) if c.endswith("_N")]; Uc=[i for i,c in enumera
 RD_NAMES=["MolWt","MolLogP","TPSA","NumHAcceptors","NumHDonors","NumRotatableBonds",
           "NumAromaticRings","FractionCSP3","NumHeteroatoms","RingCount","NHOHCount","NOCount"]
 RD=np.vstack([[getattr(Descriptors,n)(Chem.MolFromSmiles(SM[a])) for n in RD_NAMES] for a in AG])
-dft=pd.read_csv(f"{DATA}/delta3/dft/dft_results.csv").set_index("tag")
+dft=pd.read_csv(os.path.join(DER,"dft_results.csv")).set_index("tag")
 DN=["homo_ev","lumo_ev","mu_ev","eta_ev","omega_ev","softness"]
 DFT=np.array([dft.loc[a,DN].astype(float).values if a in dft.index else [np.nan]*len(DN) for a in AG])
 REPS={"RDKit":RD,"DFT":DFT,"ECFP":ECFP,"ChemBERTa":CB,"Combined":np.hstack([RD,DFT,CB])}
@@ -94,7 +98,7 @@ for fam in ["G-series","blister/blood","Novichok"]:
     for rep in allrep:
         d,_=run(rep,set(trn),set(tst),0); d["regime"]=f"LOFO:{fam}"; raw.append(d)
     raw.append(mbase(set(trn),set(tst)).assign(regime=f"LOFO:{fam}"))
-R=pd.concat(raw,ignore_index=True); R.to_csv("/tmp/predictnov/raw_results.csv",index=False)
+R=pd.concat(raw,ignore_index=True); R.to_csv(os.path.join(DER,"raw_results.csv"),index=False)
 
 def agg(regime,rep):
     x=R[(R.regime==regime)&(R.rep==rep)]
@@ -180,7 +184,7 @@ summary=dict(
              cross_condition_corr=round(float(cc),3)),
  sensing_payoff=dict(hazard_family_acc=round(float(fam_acc),3), agent_identity_acc=round(float(id_acc),3)),
  seeds=SEEDS, bootstrap=2000, n_train_molecules=13, n_test_molecules=4, n_samples=int(len(df)))
-json.dump(summary,open("/tmp/predictnov/experiment_summary.json","w"),indent=1,ensure_ascii=False)
+json.dump(summary,open(os.path.join(DER,"experiment_summary.json"),"w"),indent=1,ensure_ascii=False)
 print("\nsaved raw_results.csv + experiment_summary.json")
 
 # ---- SUPPLEMENTAL: what do predicted A-series classify AS? nerve-triage ----
@@ -196,8 +200,8 @@ print(f"nerve-vs-nonnerve triage acc (predicted A-series): {tri_acc:.3f}")
 meas_tri=np.mean([FAM[a] in NERVE for a in SA[np.isin(SA,NOV)]])
 print(f"(measured A-series are all nerve-class by definition: {meas_tri:.3f})")
 supp=dict(predicted_family_counts=dict(Counter(pred_fam)), nerve_triage_acc=round(float(tri_acc),3))
-js=json.load(open("/tmp/predictnov/experiment_summary.json"))
+js=json.load(open(os.path.join(DER,"experiment_summary.json")))
 js["sensing_payoff"]["nerve_triage_acc"]=round(float(tri_acc),3)
 js["sensing_payoff"]["predicted_family_counts"]=dict(Counter([str(x) for x in pred_fam]))
-json.dump(js,open("/tmp/predictnov/experiment_summary.json","w"),indent=1,ensure_ascii=False)
+json.dump(js,open(os.path.join(DER,"experiment_summary.json"),"w"),indent=1,ensure_ascii=False)
 print("updated experiment_summary.json")

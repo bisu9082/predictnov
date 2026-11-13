@@ -20,7 +20,7 @@ from scipy.stats import binomtest
 OUT="data/derived" if os.path.isdir("data/derived") else "."
 
 def find(name):
-    for p in [name,"data/processed/"+name,"data/derived/"+name,os.path.expanduser("~/predictnov/data/derived/"+name),"/tmp/predictnov/"+name]:
+    for p in [name,"data/processed/"+name,"data/derived/"+name]:
         if os.path.exists(p): return p
     h=glob.glob("**/"+name,recursive=True); return h[0] if h else None
 RAW,FEATS,DFTC=find("integrated_17compounds.csv"),find("feats.npz"),find("dft_results.csv")

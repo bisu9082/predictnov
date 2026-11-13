@@ -3,23 +3,26 @@ from rdkit import Chem
 from rdkit.Chem import Descriptors, AllChem
 os.environ["TOKENIZERS_PARALLELISM"]="false"
 
-SMILES = {
- "DMMP":"COP(C)(=O)OC","GA":"CCOP(=O)(C#N)N(C)C","GB":"CC(C)OP(C)(=O)F",
- "GD":"CC(C)(C)C(C)OP(C)(=O)F","GF":"O=P(C)(F)OC1CCCCC1","VX":"CCOP(C)(=O)SCCN(C(C)C)C(C)C",
- "AC":"C#N","CG":"O=C(Cl)Cl","CK":"ClC#N","HD":"ClCCSCCCl","HN":"ClCCN(CCCl)CCCl",
- "L":"Cl/C=C/[As](Cl)Cl","PS":"[O-][N+](=O)C(Cl)(Cl)Cl",
- "A-230":"CP(=O)(F)/N=C(/C)N(CC)CC","A-232":"FP(=O)(OC)/N=C(/C)N(CC)CC",
- "A-234":"FP(=O)(OCC)/N=C(/C)N(CC)CC","A-242":"CP(=O)(F)N=C(N(CC)CC)N(CC)CC",
-}
-DATA="/mnt/user-data/uploads/## research/deltaE"
-desc=pd.read_csv(f"{DATA}/data/results/agent_descriptors.csv").set_index("Name")
+# Structures are not embedded in this public repository. Build data/processed/structures.json
+# ({"DMMP": "<SMILES>", ...}, same 17 tags and order as SI Table S1) from the PubChem CIDs listed
+# in SI Table S1; the file is treated like the raw matrix and is not redistributed.
+import os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
+DER=os.path.join(ROOT,"data","derived")                       # redistributed derived data
+RAWP=os.path.join(ROOT,"data","processed","integrated_17compounds.csv")   # access-controlled, not redistributed
+STRUCT=os.path.join(ROOT,"data","processed","structures.json") # agent-tag -> SMILES, built from the PubChem CIDs in SI Table S1; not redistributed
+SMILES = json.load(open(STRUCT))
+DESC=os.path.join(ROOT,"data","processed","agent_descriptors.csv")   # optional measured-reference MW table
+desc=pd.read_csv(DESC).set_index("Name") if os.path.exists(DESC) else None
 
 print("=== SMILES → RDKit MW vs 실측 desc MW (무결성 대조) ===")
 ok=0
 for a,smi in SMILES.items():
     m=Chem.MolFromSmiles(smi)
     if m is None: print(f"  {a}: PARSE FAIL"); continue
-    mw=Descriptors.MolWt(m); ref=desc.loc[a,"MW"]
+    mw=Descriptors.MolWt(m)
+    if desc is None: print(f"  {a:6} RDKit {mw:7.2f}"); ok+=1; continue
+    ref=desc.loc[a,"MW"]
     flag="✅" if abs(mw-ref)<1.0 else "⚠️"
     if abs(mw-ref)<1.0: ok+=1
     print(f"  {a:6} RDKit {mw:7.2f} | desc {ref:7.2f} {flag}")
@@ -50,7 +53,6 @@ with torch.no_grad():
 chemberta=np.vstack(embs)
 print("ChemBERTa shape",chemberta.shape)
 
-np.savez("/tmp/predictnov/feats.npz", agents=np.array(agents),
+np.savez(os.path.join(DER,"feats.npz"), agents=np.array(agents),
          ecfp=ecfp, chemberta=chemberta)
-json.dump(SMILES, open("/tmp/predictnov/smiles.json","w"), indent=1)
-print("saved feats.npz + smiles.json")
+print("saved data/derived/feats.npz (run code/molformer.py next to add the MolFormer embedding)")

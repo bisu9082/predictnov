@@ -11,10 +11,16 @@ outputs (`remedy_results.json`), and the applicability-domain and split-conforma
 `python code/reproduce.py` and `python code/diagnostics.py` run entirely from this directory.
 
 ## data/processed/  (NOT redistributed — access controlled)
-The full end-to-end pipeline additionally requires the 58-channel authentic ΔE measurement
-matrix `integrated_17compounds.csv`. This matrix is governed by the originating facility's
-release conditions (Chemical Weapons Convention compliance) and is **not** included here.
-Place it at `data/processed/integrated_17compounds.csv` to enable `code/setup_feats.py` and the
-full pipeline. Aggregate, non-restricted reproducibility summaries (per-channel %RSD and the
-ΔE noise floor) and the matrix itself can be provided to the editors and assigned reviewers
-under controlled access on request.
+The full end-to-end pipeline additionally requires two files that are not included here:
+
+- `integrated_17compounds.csv` — the 58-channel authentic ΔE measurement matrix. It is governed by the
+  originating facility's release conditions (Chemical Weapons Convention compliance) and can be provided
+  to the editors and assigned reviewers under controlled access on request.
+- `structures.json` — a mapping from agent tag to SMILES (`{"DMMP": "...", ...}`, the 17 tags of SI
+  Table S1). Structures are deliberately not embedded in this repository; build the file from the
+  public PubChem CIDs listed in SI Table S1. It is needed only to recompute the RDKit, ECFP and
+  pretrained-embedding features (`code/setup_feats.py`, `code/molformer.py`, `code/analysis_main.py`);
+  the computed features are already provided in `data/derived/feats.npz`.
+
+The integrated matrix contains one fingerprint per agent and concentration, so replicate-level
+statistics (per-channel %RSD, ΔE noise floor) cannot be derived from it (see SI Note S11).

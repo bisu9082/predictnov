@@ -24,12 +24,15 @@ python code/diagnostics.py     # regenerates the applicability-domain / conforma
 
 ## Full pipeline (needs the access-controlled raw matrix; see data/README_DATA.md)
 ```bash
-# place integrated_17compounds.csv at data/processed/ , then:
-python code/setup_feats.py
+# place integrated_17compounds.csv (and, to recompute features, structures.json; see
+# data/README_DATA.md) at data/processed/ , then run from the repository root:
+python code/setup_feats.py          # RDKit/ECFP/ChemBERTa features -> data/derived/feats.npz
+python code/molformer.py            # adds the MolFormer embedding
 python code/analysis_main.py
 python code/harden.py
 python code/phase1_revision.py
-python code/make_figs.py
+python code/add_calc.py            # PLS and GP calibration (regenerates figures/Fig5)
+python code/make_figs.py           # exploratory plots (figures/exploratory/) and results_table.tex
 # Revision 1 analyses (SI Note S11, Tables S16-S18):
 python code/revision_calc.py         # dye-wise forecast + authentic-fingerprint classifier reference
 python code/ecfp_pc_sensitivity.py   # number-of-components sensitivity (ECFP, ChemBERTa, MolFormer)
@@ -43,7 +46,10 @@ code/          analysis + robustness + diagnostics + figure scripts, reproduce.p
 data/derived/  DFT descriptors, embeddings, predicted fingerprints, per-sample/per-seed
                metrics, baseline/robustness tables, applicability-domain & conformal outputs
 data/README_DATA.md   how to obtain the access-controlled raw ΔE matrix
-figures/       Fig1–Fig6 as used in the manuscript
+figures/       manuscript figures (revision 1). File names keep the original numbering; in the
+               revised manuscript Figure 1 = Fig1_heatmap, 2 = Fig6_sizecurve,
+               3 = Fig3_transfer_uncertainty, 4 = Fig5_calibration, 5 = Fig2_chemspace,
+               6 = Fig4_identity
 ```
 
 ## Data availability and compliance

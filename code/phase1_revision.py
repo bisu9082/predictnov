@@ -16,9 +16,6 @@ from sklearn.ensemble import RandomForestClassifier
 from scipy.stats import wilcoxon, spearmanr
 warnings.filterwarnings("ignore")
 
-# ======= EDIT THIS PATH =======
-DATA = "/mnt/user-data/uploads/## research/deltaE"     # <-- your deltaE folder
-# ==============================
 rng = np.random.RandomState(20260718)
 
 NOV = ["A-230","A-232","A-234","A-242"]
@@ -27,7 +24,12 @@ FAM = {**{a:"G-series" for a in ["DMMP","GA","GB","GD","GF","VX"]},
        **{a:"Novichok" for a in NOV}}
 
 # ---- data ----
-df = pd.read_csv(f"{DATA}/data/processed/integrated_17compounds.csv")
+import os
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
+DER=os.path.join(ROOT,"data","derived")                       # redistributed derived data
+RAWP=os.path.join(ROOT,"data","processed","integrated_17compounds.csv")   # access-controlled, not redistributed
+STRUCT=os.path.join(ROOT,"data","processed","structures.json") # agent-tag -> SMILES, built from the PubChem CIDs in SI Table S1; not redistributed
+df = pd.read_csv(RAWP)
 df = df[df["Concentration"]>0].reset_index(drop=True)
 ycols = [c for c in df.columns if c.startswith("Dye")]
 Y = df[ycols].values.astype(float)
@@ -36,7 +38,7 @@ AG = list(dict.fromkeys(SA))                     # 17 agents in order
 non = [a for a in AG if a not in NOV]
 
 # ---- DFT descriptors (analyte features); HD missing -> impute by train mean ----
-dft = pd.read_csv(f"{DATA}/delta3/dft/dft_results.csv").set_index("tag")
+dft = pd.read_csv(os.path.join(DER,"dft_results.csv")).set_index("tag")
 DN = ["homo_ev","lumo_ev","mu_ev","eta_ev","omega_ev","softness"]
 DFT = np.array([dft.loc[a,DN].astype(float).values if a in dft.index else [np.nan]*len(DN) for a in AG])
 aidx = {a:i for i,a in enumerate(AG)}
@@ -160,5 +162,5 @@ out = {"baselines_LNFO_meanRMSE":{k:round(float(v.mean()),3) for k,v in res.item
                       "mean_delta_vs_concmatched":round(float(d_gp_cm.mean()),3),
                       "bootstrap95":[round(float(np.percentile(boot,2.5)),3),round(float(np.percentile(boot,97.5)),3)],
                       "cohens_d_agentlevel":round(float(dz),3)}}
-json.dump(out, open("phase1_results.json","w"), indent=1, ensure_ascii=False)
+json.dump(out, open(os.path.join(DER,"phase1_results.json"),"w"), indent=1, ensure_ascii=False)
 print("\nSaved phase1_results.json")
