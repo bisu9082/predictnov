@@ -33,12 +33,25 @@ python code/harden.py
 python code/phase1_revision.py
 python code/add_calc.py            # PLS and GP calibration (regenerates figures/Fig5)
 python code/make_figs.py           # exploratory plots (figures/exploratory/) and results_table.tex
-# Revision 1 analyses (SI Note S11, Tables S16-S18):
+# Revision 1 analyses (SI Note S11, Tables S19-S21):
 python code/revision_calc.py         # dye-wise forecast + authentic-fingerprint classifier reference
 python code/ecfp_pc_sensitivity.py   # number-of-components sensitivity (ECFP, ChemBERTa, MolFormer)
+# Revision 2 analyses (SI Note S10, Tables S14-S18; SI Note S12, Tables S22-S25):
+python code/r2_calc.py  metrics      # same-fingerprint RMSE/R2/dR2 for every model
+python code/r2_calc.py  recog        # reassembled-forecast recognition, six classifiers
+python code/r2_calc.py  origctl      # interpolation positive control at 12 training agents
+python code/r2_calc.py  matched      # target-matched, size-matched control (c)
+python code/r2_calc2.py extras       # relative gains, per-agent R2, centroid distance, sum-dE
+python code/r2_calc2.py lofo         # leave-one-family-out recognition, all three groups
+python code/r2_calc2.py folds        # explicit fold composition of every analysis
+python code/r2_calc3.py              # output-grouping control (1 / 29 / 58 Gaussian processes)
 ```
-Outputs of the revision analyses are archived in `data/derived/` (`reviewer_dyewise_agent.*`,
-`reviewer_authentic_clf_pca10.json`, `ecfp_pc_sensitivity.json`).
+Outputs of the revision-1 analyses are archived in `data/derived/` (`reviewer_dyewise_agent.*`,
+`reviewer_authentic_clf_pca10.json`, `ecfp_pc_sensitivity.json`); the revision-2 outputs are
+`r2_metrics.json`, `r2_grouping.json`, `r2_recognition.json`, `r2_extras.json`,
+`r2_lofo_recognition.json`, `r2_origctl.json`, `r2_positive_control.json`,
+`r2_fold_composition.json` and the prediction archives `r2_predictions.npz` and
+`r2_grouping_predictions.npz`.
 
 ## Layout
 ```
@@ -59,3 +72,10 @@ is the 58-channel authentic ΔE measurement matrix for the agents, which is gove
 originating facility's release conditions (Chemical Weapons Convention compliance); it can be
 provided to the editors and assigned reviewers under controlled access on request. This
 repository contains no synthetic route or operational information.
+
+No measured ΔE value is redistributed here. The prediction archives
+(`pred_fingerprints.npz`, `r2_predictions.npz`, `r2_grouping_predictions.npz`) carry model
+outputs, predictive standard deviations, agent labels, concentrations and channel names only;
+they deliberately carry no `measured` array. Scripts that need the measured values read them
+from the access-controlled matrix at `data/processed/`, and the two verification scripts
+(`code/reproduce.py`, `code/diagnostics.py`) run from `data/derived/` without it.

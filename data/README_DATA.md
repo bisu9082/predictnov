@@ -5,8 +5,14 @@ Everything needed to reproduce the reported numbers **without** the restricted r
 computed DFT quantum descriptors, frozen ChemBERTa / MolFormer / ECFP features, model-predicted
 fingerprints, per-sample and per-seed error metrics, baseline and regression-head robustness
 tables, family-holdout results, the training-size / positive-control / permutation / preprocessing
-outputs (`remedy_results.json`), and the applicability-domain and split-conformal diagnostics
-(`applicability_domain_diagnostics.csv`, `ad_uq_summary.csv`).
+outputs (`remedy_results.json`), the applicability-domain and split-conformal diagnostics
+(`applicability_domain_diagnostics.csv`, `ad_uq_summary.csv`), and the revision-2 controls and
+output-grouping analyses (`r2_*.json`, `r2_predictions.npz`, `r2_grouping_predictions.npz`).
+
+**No measured ΔE value is redistributed in this directory.** The prediction archives carry model
+outputs, predictive standard deviations, agent labels, concentrations and channel names only, and
+deliberately carry no `measured` array; scripts that need measured values read them from the
+access-controlled matrix under `data/processed/`.
 
 `python code/reproduce.py` and `python code/diagnostics.py` run entirely from this directory.
 

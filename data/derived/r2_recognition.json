@@ -1,0 +1,192 @@
+{
+ "concentration_matched": {
+  "LDA": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "QDA": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "SVM (RBF)": {
+   "to_novichok": 0,
+   "to_nerve": 12,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Random forest": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Nearest centroid": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "k-NN (k=3)": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  }
+ },
+ "joint_DFT_GP": {
+  "LDA": {
+   "to_novichok": 0,
+   "to_nerve": 3,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "QDA": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "SVM (RBF)": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Random forest": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Nearest centroid": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "k-NN (k=3)": {
+   "to_novichok": 0,
+   "to_nerve": 2,
+   "correct_family": 0,
+   "agent_top1": 0
+  }
+ },
+ "dyewise_DFT_GP": {
+  "LDA": {
+   "to_novichok": 0,
+   "to_nerve": 2,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "QDA": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "SVM (RBF)": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Random forest": {
+   "to_novichok": 1,
+   "to_nerve": 1,
+   "correct_family": 1,
+   "agent_top1": 0
+  },
+  "Nearest centroid": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "k-NN (k=3)": {
+   "to_novichok": 0,
+   "to_nerve": 1,
+   "correct_family": 0,
+   "agent_top1": 0
+  }
+ },
+ "uninformed_mean": {
+  "LDA": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "QDA": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "SVM (RBF)": {
+   "to_novichok": 0,
+   "to_nerve": 16,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Random forest": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Nearest centroid": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "k-NN (k=3)": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  }
+ },
+ "published_joint_predictions_check": {
+  "LDA": {
+   "to_novichok": 0,
+   "to_nerve": 3,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "QDA": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "SVM (RBF)": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Random forest": {
+   "to_novichok": 0,
+   "to_nerve": 0,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "Nearest centroid": {
+   "to_novichok": 0,
+   "to_nerve": 4,
+   "correct_family": 0,
+   "agent_top1": 0
+  },
+  "k-NN (k=3)": {
+   "to_novichok": 0,
+   "to_nerve": 2,
+   "correct_family": 0,
+   "agent_top1": 0
+  }
+ }
+}

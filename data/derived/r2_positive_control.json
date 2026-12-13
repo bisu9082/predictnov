@@ -1,0 +1,111 @@
+{
+ "design": "target-matched, size-matched (12 training agents)",
+ "targets": {
+  "A-230": {
+   "out_of_family": {
+    "n_subsets": 13,
+    "rmse_mean": 3.304,
+    "to_novichok_mean_of4": {
+     "LDA": 0.0,
+     "QDA": 0.0,
+     "SVM (RBF)": 0.0,
+     "Random forest": 0.0,
+     "Nearest centroid": 0.0,
+     "k-NN (k=3)": 0.0
+    }
+   },
+   "in_family": {
+    "n_subsets": 50,
+    "rmse_mean": 3.201,
+    "to_novichok_mean_of4": {
+     "LDA": 4.0,
+     "QDA": 4.0,
+     "SVM (RBF)": 4.0,
+     "Random forest": 4.0,
+     "Nearest centroid": 4.0,
+     "k-NN (k=3)": 4.0
+    }
+   }
+  },
+  "A-232": {
+   "out_of_family": {
+    "n_subsets": 13,
+    "rmse_mean": 4.373,
+    "to_novichok_mean_of4": {
+     "LDA": 0.0,
+     "QDA": 0.0,
+     "SVM (RBF)": 0.0,
+     "Random forest": 0.0,
+     "Nearest centroid": 0.0,
+     "k-NN (k=3)": 0.0
+    }
+   },
+   "in_family": {
+    "n_subsets": 50,
+    "rmse_mean": 3.337,
+    "to_novichok_mean_of4": {
+     "LDA": 4.0,
+     "QDA": 4.0,
+     "SVM (RBF)": 4.0,
+     "Random forest": 4.0,
+     "Nearest centroid": 4.0,
+     "k-NN (k=3)": 4.0
+    }
+   }
+  },
+  "A-234": {
+   "out_of_family": {
+    "n_subsets": 13,
+    "rmse_mean": 6.965,
+    "to_novichok_mean_of4": {
+     "LDA": 0.0,
+     "QDA": 0.0,
+     "SVM (RBF)": 0.0,
+     "Random forest": 0.0,
+     "Nearest centroid": 0.0,
+     "k-NN (k=3)": 0.0
+    }
+   },
+   "in_family": {
+    "n_subsets": 50,
+    "rmse_mean": 6.334,
+    "to_novichok_mean_of4": {
+     "LDA": 4.0,
+     "QDA": 4.0,
+     "SVM (RBF)": 4.0,
+     "Random forest": 4.0,
+     "Nearest centroid": 3.98,
+     "k-NN (k=3)": 3.98
+    }
+   }
+  },
+  "A-242": {
+   "out_of_family": {
+    "n_subsets": 13,
+    "rmse_mean": 10.341,
+    "to_novichok_mean_of4": {
+     "LDA": 0.0,
+     "QDA": 0.0,
+     "SVM (RBF)": 0.0,
+     "Random forest": 0.308,
+     "Nearest centroid": 0.0,
+     "k-NN (k=3)": 0.0
+    }
+   },
+   "in_family": {
+    "n_subsets": 50,
+    "rmse_mean": 9.18,
+    "to_novichok_mean_of4": {
+     "LDA": 4.0,
+     "QDA": 4.0,
+     "SVM (RBF)": 4.0,
+     "Random forest": 3.76,
+     "Nearest centroid": 4.0,
+     "k-NN (k=3)": 4.0
+    }
+   }
+  }
+ },
+ "in_family_definition": "3 other Novichok agents + 9 accessible agents (50 random draws per target, seed 1000+target index)",
+ "out_of_family_definition": "12 accessible agents (all 13 subsets of the 13 accessible agents)"
+}

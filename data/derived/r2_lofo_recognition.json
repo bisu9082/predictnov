@@ -1,0 +1,154 @@
+{
+ "Novichok": {
+  "held_out_agents": [
+   "A-230",
+   "A-232",
+   "A-234",
+   "A-242"
+  ],
+  "n_training_agents": 13,
+  "n_test_samples": 16,
+  "rmse_per_sample_mean": {
+   "concentration_matched": 6.209,
+   "joint_DFT_GP": 6.169,
+   "dyewise_DFT_GP": 5.949
+  },
+  "correct_family_recognition": {
+   "joint_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "dyewise_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 1,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "concentration_matched": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "authentic_measured": {
+    "LDA": 16,
+    "QDA": 16,
+    "SVM (RBF)": 16,
+    "Random forest": 16,
+    "Nearest centroid": 16,
+    "k-NN (k=3)": 16
+   }
+  }
+ },
+ "G/V organophosphorus": {
+  "held_out_agents": [
+   "DMMP",
+   "GA",
+   "GB",
+   "GD",
+   "GF",
+   "VX"
+  ],
+  "n_training_agents": 11,
+  "n_test_samples": 24,
+  "rmse_per_sample_mean": {
+   "concentration_matched": 5.652,
+   "joint_DFT_GP": 5.467,
+   "dyewise_DFT_GP": 5.703
+  },
+  "correct_family_recognition": {
+   "joint_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "dyewise_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "concentration_matched": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "authentic_measured": {
+    "LDA": 24,
+    "QDA": 24,
+    "SVM (RBF)": 24,
+    "Random forest": 24,
+    "Nearest centroid": 24,
+    "k-NN (k=3)": 24
+   }
+  }
+ },
+ "blister/blood/choking": {
+  "held_out_agents": [
+   "AC",
+   "CG",
+   "CK",
+   "HD",
+   "HN",
+   "L",
+   "PS"
+  ],
+  "n_training_agents": 10,
+  "n_test_samples": 28,
+  "rmse_per_sample_mean": {
+   "concentration_matched": 5.27,
+   "joint_DFT_GP": 5.712,
+   "dyewise_DFT_GP": 5.755
+  },
+  "correct_family_recognition": {
+   "joint_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "dyewise_DFT_GP": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "concentration_matched": {
+    "LDA": 0,
+    "QDA": 0,
+    "SVM (RBF)": 0,
+    "Random forest": 0,
+    "Nearest centroid": 0,
+    "k-NN (k=3)": 0
+   },
+   "authentic_measured": {
+    "LDA": 28,
+    "QDA": 28,
+    "SVM (RBF)": 28,
+    "Random forest": 28,
+    "Nearest centroid": 28,
+    "k-NN (k=3)": 28
+   }
+  }
+ }
+}

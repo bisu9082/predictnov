@@ -20,11 +20,13 @@ SA=df["Agent"].values; SC=df["Concentration"].values.astype(float)
 AG=list(dict.fromkeys(SA)); aidx={a:i for i,a in enumerate(AG)}
 E=np.load(os.path.join(HERE,"feats.npz"),allow_pickle=True); ea=list(E["agents"])
 def emb(n): return E[n].astype(float)[[ea.index(a) for a in AG]]
-# integrity check against the public predicted-fingerprint file (measured Novichok rows)
+# integrity check: the public predicted-fingerprint file must describe the same held-out
+# rows, in the same order, as the restricted raw matrix loaded above. The measured values
+# themselves are NOT redistributed, so only the row identities are cross-checked here.
 P=np.load(os.path.join(HERE,"pred_fingerprints.npz"),allow_pickle=True)
 chk=[]
-for a,c,m in zip(P["agent"],P["conc"],P["measured"]):
-    row=Y[(SA==a)&(SC==c)]; chk.append(float(np.abs(row[0]-m).max()))
+for a,c in zip(P["agent"],P["conc"]):
+    chk.append(int(((SA==a)&(SC==c)).sum()))
 te=np.isin(SA,NOV); tr=~te; trag=set(a for a in AG if a not in NOV)
 def rmse(A,B): return np.sqrt(np.mean((A-B)**2,axis=1))
 def gp(): return GaussianProcessRegressor(kernel=C(1.,(1e-2,1e2))*RBF(1.,(1e-1,1e2))+WhiteKernel(1.,(1e-3,1e1)),
@@ -38,7 +40,7 @@ def feat(R,ncomp):
     cc=StandardScaler().fit(cc[tr]).transform(cc); return np.hstack([Xs,cc]),ev
 cmP=np.vstack([Y[tr&(SC==c)].mean(0) for c in SC[te]])
 cm=float(rmse(Y[te],cmP).mean()); mn=float(rmse(Y[te],np.tile(Y[tr].mean(0),(te.sum(),1))).mean())
-out={"integrity_max_abs_diff_vs_public_measured":max(chk),"concmatch_LNFO":round(cm,3),"mean_LNFO":round(mn,3),"results":{}}
+out={"integrity_rows_matched_in_raw_matrix":[min(chk),max(chk)],"concmatch_LNFO":round(cm,3),"mean_LNFO":round(mn,3),"results":{}}
 for name in ["ecfp","chemberta","molformer"]:
     R=emb(name); res={}
     for k in [2,3,5,8,10,12,None]:

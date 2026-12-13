@@ -1,0 +1,20 @@
+{
+ "train_12_accessible": {
+  "LDA": 34,
+  "QDA": 28,
+  "SVM (RBF)": 24,
+  "Random forest": 36,
+  "Nearest centroid": 29,
+  "k-NN (k=3)": 29,
+  "n": 52
+ },
+ "train_16_all_others": {
+  "LDA": 28,
+  "QDA": 36,
+  "SVM (RBF)": 28,
+  "Random forest": 31,
+  "Nearest centroid": 36,
+  "k-NN (k=3)": 28,
+  "n": 52
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "relative_to_concentration_matched_percent": {
+  "concentration_matched": {
+   "rmse_per_sample_mean": 0.0,
+   "rmse_pooled": 0.0
+  },
+  "joint_DFT_GP": {
+   "rmse_per_sample_mean": 0.63,
+   "rmse_pooled": 2.07
+  },
+  "dyewise_DFT_GP": {
+   "rmse_per_sample_mean": 4.18,
+   "rmse_pooled": 4.33
+  },
+  "uninformed_mean": {
+   "rmse_per_sample_mean": -6.43,
+   "rmse_pooled": -2.86
+  }
+ },
+ "per_agent_r2_pooled": {
+  "concentration_matched": {
+   "A-230": -0.5951,
+   "A-232": 0.1277,
+   "A-234": 0.0555,
+   "A-242": 0.1396
+  },
+  "joint_DFT_GP": {
+   "A-230": -0.1226,
+   "A-232": 0.0439,
+   "A-234": 0.0867,
+   "A-242": 0.1719
+  },
+  "dyewise_DFT_GP": {
+   "A-230": -0.0491,
+   "A-232": 0.1398,
+   "A-234": 0.0821,
+   "A-242": 0.2218
+  },
+  "uninformed_mean": {
+   "A-230": -0.5718,
+   "A-232": -0.0232,
+   "A-234": 0.032,
+   "A-242": 0.0837
+  }
+ },
+ "dRMSE_boot95": {
+  "joint_DFT_GP": {
+   "per_sample_mean": [
+    0.039,
+    [
+     -0.228,
+     0.306
+    ]
+   ],
+   "pooled": [
+    0.161,
+    [
+     -0.043,
+     0.371
+    ]
+   ]
+  },
+  "dyewise_DFT_GP": {
+   "per_sample_mean": [
+    0.26,
+    [
+     -0.033,
+     0.552
+    ]
+   ],
+   "pooled": [
+    0.338,
+    [
+     0.084,
+     0.556
+    ]
+   ]
+  }
+ },
+ "distance_to_authentic_novichok_centroid_pca10": {
+  "concentration_matched": 7.381,
+  "joint_DFT_GP": 6.953,
+  "dyewise_DFT_GP": 6.81,
+  "uninformed_mean": 7.129,
+  "authentic_novichok_samples": 5.349,
+  "authentic_accessible_samples": 9.089
+ },
+ "sum_dE_at_500uM": {
+  "measured": {
+   "A-230": 174.9,
+   "A-232": 260.6,
+   "A-234": 445.9,
+   "A-242": 685.2
+  },
+  "concentration_matched": {
+   "A-230": 283.2,
+   "A-232": 283.2,
+   "A-234": 283.2,
+   "A-242": 283.2
+  },
+  "joint_DFT_GP": {
+   "A-230": 156.8,
+   "A-232": 162.2,
+   "A-234": 173.2,
+   "A-242": 221.1
+  },
+  "dyewise_DFT_GP": {
+   "A-230": 172.7,
+   "A-232": 183.0,
+   "A-234": 194.1,
+   "A-242": 246.8
+  },
+  "uninformed_mean": {
+   "A-230": 178.9,
+   "A-232": 178.9,
+   "A-234": 178.9,
+   "A-242": 178.9
+  }
+ }
+}

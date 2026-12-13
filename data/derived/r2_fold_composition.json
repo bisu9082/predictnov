@@ -1,0 +1,291 @@
+{
+ "headline_leave_Novichok_family_out": {
+  "training_agents": [
+   "DMMP",
+   "GA",
+   "GB",
+   "GD",
+   "GF",
+   "VX",
+   "AC",
+   "CG",
+   "CK",
+   "HD",
+   "HN",
+   "L",
+   "PS"
+  ],
+  "n_training_agents": 13,
+  "test_agents": [
+   "A-230",
+   "A-232",
+   "A-234",
+   "A-242"
+  ],
+  "n_test_samples": 16,
+  "novichok_in_regression_training": false
+ },
+ "interpolation_positive_control": {
+  "design": "leave-one-accessible-agent-out",
+  "folds": [
+   {
+    "held_out": "DMMP",
+    "training_agents": [
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "GA",
+    "training_agents": [
+     "DMMP",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "GB",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "GD",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "GF",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "VX",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "AC",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "CG",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CK",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "CK",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "HD",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "HD",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HN",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "HN",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "L",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "L",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "PS"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   },
+   {
+    "held_out": "PS",
+    "training_agents": [
+     "DMMP",
+     "GA",
+     "GB",
+     "GD",
+     "GF",
+     "VX",
+     "AC",
+     "CG",
+     "CK",
+     "HD",
+     "HN",
+     "L"
+    ],
+    "n_training_agents": 12,
+    "n_test_samples": 4
+   }
+  ],
+  "novichok_in_regression_training": false
+ },
+ "size_matched_out_of_family_control": {
+  "design": "drop one accessible agent, train on the remaining 12, predict all four Novichok agents",
+  "n_training_agents": 12,
+  "n_subsets": 13,
+  "n_test_samples": 16
+ },
+ "classifier_training": {
+  "trained_on": "all 17 authentic agents, 68 samples",
+  "pipeline": "standardize on measured, PCA-10, six classifiers"
+ }
+}
